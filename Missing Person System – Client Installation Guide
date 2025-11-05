@@ -1,0 +1,72 @@
+1. Install XAMPP
+
+Download: https://www.apachefriends.org/index.html
+
+Install (default path C:\xampp)
+
+Open XAMPP Control Panel → start Apache and MySQL
+
+2. Download the Project
+
+Option A: Clone with Git (recommended)
+
+cd C:\xampp\htdocs
+git clone https://github.com/amukowamboya/missing-person-system.git
+
+
+Option B: Download ZIP
+
+Go to GitHub Repo
+ → Code → Download ZIP
+
+Extract to C:\xampp\htdocs\missing-person-system
+
+3. Import the Database
+
+Open browser → http://localhost/phpmyadmin
+
+Create a new database, e.g., missing_person_db
+
+Import the .sql file from the project
+
+Click Go to finish
+
+⚠️ Make sure the database name matches what’s in config.php
+
+4. Configure config.php
+Open config.php and set:
+
+<?php
+$host = "localhost";
+$user = "root";          // XAMPP default
+$password = "";          // XAMPP default
+$database = "missing_person_db";
+
+$conn = new mysqli($host, $user, $password, $database);
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+?>
+
+
+5. Access the Project
+
+Open browser → go to:
+
+http://localhost/missing-person-system/
+
+
+They can now register, login, and use the dashboard
+
+6. Optional: Update Project via Git
+
+cd C:\xampp\htdocs\missing-person-system
+git pull
+
+
+7. Notes
+
+Make sure assets/uploads/ folder exists and has proper permissions
+
+For any updates, pull from GitHub or replace files via ZIP
